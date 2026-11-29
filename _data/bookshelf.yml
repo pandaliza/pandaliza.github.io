@@ -20,6 +20,11 @@
     cover: /images/books/9780374500016.jpg
 - section: '2026'
   books:
+  - title: Of Mice and Men
+    author: John Steinbeck
+    cover: /images/books/9780140177398.jpg
+    rating: 3
+    note: I think George becomes Lennie & Slim becomes George
   - title: Giovanni's Room
     author: James Baldwin
     cover: /images/books/9780141186351.jpg
