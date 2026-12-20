@@ -118,6 +118,11 @@ author_profile: true
 .book-star.filled { color: #f5c518; }
 .book-star.empty  { color: #ddd; }
 .book-star.half   { color: #f5c518; }
+.book-rating-num {
+  font-size: .7rem;
+  color: #888;
+  margin-left: 4px;
+}
 
 .book-note {
   font-size: .75rem;
@@ -249,6 +254,7 @@ author_profile: true
                 <span class="book-star empty">&#9734;</span>
               {% endif %}
             {% endfor %}
+            <span class="book-rating-num">({{ book.rating }})</span>
           </div>
           {% endif %}
           {% if book.note %}

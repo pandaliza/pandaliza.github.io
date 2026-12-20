@@ -6,9 +6,6 @@
   - title: 'The Master: The Long Run and Beautiful Game of Roger Federer'
     author: Christopher Clarey
     cover: /images/books/the-master-federer.jpg
-  - title: Tokyo Ueno Station
-    author: Yu Miri
-    cover: /images/books/9780593088029.jpg
   - title: Klara and the Sun
     author: Kazuo Ishiguro
     cover: /images/books/9780593318171.jpg
@@ -20,6 +17,21 @@
     cover: /images/books/9780374500016.jpg
 - section: '2026'
   books:
+  - title: Breakfast of Champions
+    author: Kurt Vonnegut
+    cover: /images/books/breakfast-of-champions.jpg
+    rating: 3.5
+    note: vonnegut's dear diary; so many interesting premises, not sure if there was a central cohesion (im confused or dumb or both)
+  - title: The Stranger
+    author: Albert Camus
+    cover: /images/books/the-stranger-camus.jpg
+    rating: 3.5
+    note: very interesting way to show how the society behaves when ppl don't perform emotions expected of them
+  - title: Tokyo Ueno Station
+    author: Yu Miri
+    cover: /images/books/9780593088029.jpg
+    rating: 3
+    note: very interesting premise, not a big fan of the prose but compelling narrative, bleak and defeatist
   - title: Of Mice and Men
     author: John Steinbeck
     cover: /images/books/of-mice-and-men-1937.jpg
