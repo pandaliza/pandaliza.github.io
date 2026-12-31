@@ -1,0 +1,203 @@
+---
+layout: archive
+title: "25 books i read the year i turned 25"
+permalink: /books/25-at-25/
+author_profile: true
+---
+
+<style>
+.tf-intro {
+  font-size: .95rem;
+  color: #555;
+  line-height: 1.7;
+  font-style: italic;
+  margin-bottom: 1.4em;
+}
+.tf-intro a { color: #1a8f85; }
+
+.tf-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 2.2em;
+}
+.tf-chip {
+  font-family: inherit;
+  font-size: .72rem;
+  letter-spacing: .02em;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid #cfe9e6;
+  background: #f6fdfc;
+  color: #1a8f85;
+  cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.tf-chip:hover { border-color: #2ec4b6; }
+.tf-chip.active {
+  background: #2ec4b6;
+  border-color: #2ec4b6;
+  color: #fff;
+}
+
+.tf-book {
+  display: flex;
+  gap: 22px;
+  align-items: flex-start;
+  padding: 1.6em 0;
+  border-top: 1px solid #eee;
+}
+.tf-book[hidden] { display: none; }
+
+.tf-side {
+  flex-shrink: 0;
+  width: 110px;
+  text-align: center;
+}
+.tf-num {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #2ec4b6;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+.tf-cover {
+  width: 110px;
+  height: 165px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #f0f0ec;
+  box-shadow: 0 .5em 1em -.125em rgba(10,10,10,.15), 0 0 0 1px rgba(10,10,10,.03);
+}
+.tf-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.tf-body { flex: 1; min-width: 0; }
+.tf-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #252525;
+  margin: 0;
+}
+.tf-author {
+  font-size: .85rem;
+  color: #777;
+  margin: 2px 0 8px 0;
+}
+.tf-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.tf-stars { display: flex; gap: 1px; align-items: center; }
+.tf-star { font-size: .85rem; line-height: 1; }
+.tf-star.filled, .tf-star.half { color: #f5c518; }
+.tf-star.empty { color: #ddd; }
+.tf-rating-num { font-size: .72rem; color: #888; margin-left: 4px; }
+.tf-tag {
+  font-size: .65rem;
+  letter-spacing: .04em;
+  text-transform: lowercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f0f0ec;
+  color: #666;
+}
+
+.tf-review {
+  font-size: .88rem;
+  color: #444;
+  line-height: 1.7;
+}
+.tf-review p { margin: 0 0 .8em 0; }
+.tf-review blockquote {
+  margin: .4em 0 1em 0;
+  padding: .1em 0 .1em 1em;
+  border-left: 3px solid #2ec4b6;
+  color: #555;
+  font-style: italic;
+}
+.tf-review blockquote p { margin: 0 0 .5em 0; }
+
+@media (max-width: 600px) {
+  .tf-book { gap: 14px; }
+  .tf-side, .tf-cover { width: 80px; }
+  .tf-cover { height: 120px; }
+  .tf-num { font-size: 1.5rem; }
+}
+</style>
+
+<p class="tf-intro">in the order i read them: from the first book of the year to the last. <a href="/books/">back to the bookshelf</a></p>
+
+{% assign all_tags = "" | split: "" %}
+{% for book in site.data.twentyfive %}
+  {% for tag in book.tags %}
+    {% assign all_tags = all_tags | push: tag %}
+  {% endfor %}
+{% endfor %}
+{% assign all_tags = all_tags | uniq %}
+
+{% if all_tags.size > 0 %}
+<div class="tf-filters" role="group" aria-label="filter by tag">
+  <button type="button" class="tf-chip active" data-tag="">all 25</button>
+  {% for tag in all_tags %}
+  <button type="button" class="tf-chip" data-tag="{{ tag | escape }}">{{ tag }}</button>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% for book in site.data.twentyfive %}
+<article class="tf-book" data-tags="{{ book.tags | join: '|' | escape }}">
+  <div class="tf-side">
+    <span class="tf-num">{{ forloop.index }}</span>
+    <div class="tf-cover">
+      {% if book.cover %}<img src="{{ book.cover }}" alt="{{ book.title | escape }}" loading="lazy">{% endif %}
+    </div>
+  </div>
+  <div class="tf-body">
+    <h2 class="tf-title">{{ book.title }}</h2>
+    <p class="tf-author">{{ book.author }}</p>
+    <div class="tf-meta">
+      {% if book.rating %}
+      {% assign halves = book.rating | times: 2 | round %}
+      <span class="tf-stars" aria-label="{{ book.rating }} out of 5 stars">
+        {% for i in (1..5) %}
+          {% assign full_at = i | times: 2 %}
+          {% assign half_at = full_at | minus: 1 %}
+          {% if halves >= full_at %}<span class="tf-star filled">&#9733;</span>
+          {% elsif halves == half_at %}<span class="tf-star half">&#9734;</span>
+          {% else %}<span class="tf-star empty">&#9734;</span>{% endif %}
+        {% endfor %}
+        <span class="tf-rating-num">({{ book.rating }})</span>
+      </span>
+      {% endif %}
+      {% for tag in book.tags %}<span class="tf-tag">{{ tag }}</span>{% endfor %}
+    </div>
+    <div class="tf-review">{{ book.review | markdownify }}</div>
+  </div>
+</article>
+{% endfor %}
+
+<script>
+(function () {
+  var chips = document.querySelectorAll('.tf-chip');
+  var books = document.querySelectorAll('.tf-book');
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var tag = chip.getAttribute('data-tag');
+      chips.forEach(function (c) { c.classList.toggle('active', c === chip); });
+      books.forEach(function (b) {
+        var tags = (b.getAttribute('data-tags') || '').split('|');
+        b.hidden = tag !== '' && tags.indexOf(tag) === -1;
+      });
+    });
+  });
+})();
+</script>
