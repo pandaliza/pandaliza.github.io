@@ -6,17 +6,21 @@
   - title: 'The Master: The Long Run and Beautiful Game of Roger Federer'
     author: Christopher Clarey
     cover: /images/books/the-master-federer.jpg
-  - title: Klara and the Sun
-    author: Kazuo Ishiguro
-    cover: /images/books/9780593318171.jpg
   - title: Pale Fire
     author: Vladimir Nabokov
     cover: /images/books/9780679723424.jpg
-  - title: Night
-    author: Elie Wiesel
-    cover: /images/books/9780374500016.jpg
 - section: '2026'
   books:
+  - title: A Room of One's Own
+    author: Virginia Woolf
+    cover: /images/books/9780156030410.jpg
+    rating: 5
+    note: VW is a legend, a kindered-spirit through centuries, splendid end to the read of this year!!!
+  - title: Yellowface
+    author: R.F. Kuang
+    cover: /images/books/9780063250833.jpg
+    rating: 4
+    note: 'gave me new anxities about being a writer :) PS: I NEED TO CREATE. It is a physical urge!!!'
   - title: Tokyo Ueno Station
     author: Yu Miri
     cover: /images/books/9780593088029.jpg
