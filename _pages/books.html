@@ -24,15 +24,16 @@ author_profile: true
 .bookshelf-section {
   margin-bottom: 2.5em;
 }
-.bookshelf-year-link {
-  font-size: .78rem;
-  font-weight: 400;
+.bookshelf-subtitle {
+  font-size: .82rem;
   font-style: italic;
+  margin: -.5em 0 1em 0;
+}
+.bookshelf-subtitle a {
   color: #1a8f85;
-  margin-left: .6em;
   text-decoration: none;
 }
-.bookshelf-year-link:hover { text-decoration: underline; }
+.bookshelf-subtitle a:hover { text-decoration: underline; }
 .bookshelf-year {
   font-size: 1.15rem;
   font-weight: 600;
@@ -225,7 +226,8 @@ author_profile: true
 
 {% for section in site.data.bookshelf %}
 <div class="bookshelf-section">
-  <h2 class="bookshelf-year">{{ section.section }}{% if section.section == '2026' %} <a class="bookshelf-year-link" href="/books/25-at-25/">25 books i read the year i turned 25 &rarr;</a>{% endif %}</h2>
+  <h2 class="bookshelf-year">{{ section.section }}</h2>
+  {% if section.section == '2026' %}<p class="bookshelf-subtitle"><a href="/books/25-at-25/">25 books i read the year i turned 25 &rarr;</a></p>{% endif %}
   {% if section.books.size > 0 %}
   <div class="book-shelf-row">
     {% for book in section.books %}
@@ -243,22 +245,14 @@ author_profile: true
           <p class="book-review-title">{{ book.title }}</p>
           {% if book.rating %}
           <div class="book-rating">
-            {% assign full_stars = book.rating | floor %}
-            {% assign has_half = false %}
-            {% assign rating_x10 = book.rating | times: 10 | round %}
-            {% assign full_x10 = full_stars | times: 10 %}
-            {% assign remainder = rating_x10 | minus: full_x10 %}
-            {% if remainder >= 3 and remainder <= 7 %}
-              {% assign has_half = true %}
-            {% elsif remainder > 7 %}
-              {% assign full_stars = full_stars | plus: 1 %}
-            {% endif %}
+            {% assign halves = book.rating | times: 2 | round %}
             {% for i in (1..5) %}
-              {% if i <= full_stars %}
+              {% assign full_at = i | times: 2 %}
+              {% assign half_at = full_at | minus: 1 %}
+              {% if halves >= full_at %}
                 <span class="book-star filled">&#9733;</span>
-              {% elsif has_half and i == full_stars | plus: 1 %}
+              {% elsif halves == half_at %}
                 <span class="book-star half">&#9734;</span>
-                {% assign has_half = false %}
               {% else %}
                 <span class="book-star empty">&#9734;</span>
               {% endif %}
