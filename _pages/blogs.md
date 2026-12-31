@@ -134,6 +134,28 @@ author_profile: true
 
   <div class="blog-card">
     <div class="blog-meta">
+      <span>📅 2026</span>
+    </div>
+    <h3 class="blog-title">
+      <a href="/books/25-at-25/">
+        25 Books I Read the Year I Turned 25
+      </a>
+    </h3>
+    <p class="blog-excerpt">
+      Every book I read this year, in the order I read them, with my reviews, from Small Things Like These to A Room of One's Own.
+    </p>
+    <div>
+      <span class="blog-tag">Books</span>
+      <span class="blog-tag">Year in Review</span>
+      <span class="blog-tag">2026</span>
+    </div>
+    <a href="/books/25-at-25/" class="blog-link">
+      Read here →
+    </a>
+  </div>
+
+  <div class="blog-card">
+    <div class="blog-meta">
       <span>📅 2024</span>
     </div>
     <h3 class="blog-title">
